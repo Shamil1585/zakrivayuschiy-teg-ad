@@ -16,10 +16,11 @@
 
 .header {
   display: grid;
+  place-content: center;
   justify-items: center;
   gap: 20px;
+  min-block-size: clamp(327px, calc(312.56px + 3.85vw), 368px);
   border: 2px solid var(--accent);
-  padding-block: clamp(120px, 11vw, 128px);
   font-family: var(--accent-font);
   text-align: center;
   text-transform: uppercase;
@@ -27,11 +28,13 @@
 }
 
 .header__logo {
-  font-size: clamp(49px, 5vw, 65px);
+  font-size: min(calc((100vw - 24px) / 7), clamp(49px, calc(43.37px + 1.503vw), 65px));
+  line-height: 1;
 }
 
 .header__title {
-  font-size: clamp(14px, 2vw, 23px);
+  font-size: clamp(14px, calc(10.83px + 0.846vw), 23px);
+  line-height: 1;
   font-weight: normal;
 }
 
@@ -39,7 +42,7 @@
   display: grid;
   justify-items: center;
   gap: 50px;
-  margin-block-start: 100px;
+  margin-block-start: clamp(98px, calc(100.7px - 0.188vw), 100px);
 }
 
 .card {
@@ -50,8 +53,9 @@
 }
 
 .card__title {
-  padding: 4px 10px 6px;
+  padding: 5px 10px;
   font-size: inherit;
+  line-height: 20px;
   font-variation-settings: "wght" var(--title-weight);
 }
 
