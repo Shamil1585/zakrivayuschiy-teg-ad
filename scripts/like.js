@@ -13,29 +13,20 @@ const likeButtonArray = document.querySelectorAll('.card__like-button');
 const iconButtonArray = document.querySelectorAll('.card__icon-button');
 
 iconButtonArray.forEach((iconButton, index) => {
-  iconButton.onclick = () =>
-    toggleIsLiked(likeHeartArray[index], likeButtonArray[index]);
-});
+  const heart = likeHeartArray[index];
+  const likeButton = likeButtonArray[index];
+  const label = likeButton.querySelector('.button__text');
+  let labelUpdate;
 
-likeButtonArray.forEach((button, index) => {
-  button.onclick = () => toggleIsLiked(likeHeartArray[index], button);
-});
-
-function toggleIsLiked(heart, button) {
-  heart.classList.toggle('is-liked');
-  setButtonText(heart, button);
-}
-
-function setButtonText(heart, button) {
-  if ([...heart.classList].includes('is-liked')) {
-    setTimeout(
-      () => (button.querySelector('.button__text').textContent = 'Unlike'),
-      500
-    );
-  } else {
-    setTimeout(
-      () => (button.querySelector('.button__text').textContent = 'Like'),
-      500
-    );
+  function toggleIsLiked() {
+    const isLiked = heart.classList.toggle('is-liked');
+    iconButton.setAttribute('aria-pressed', String(isLiked));
+    clearTimeout(labelUpdate);
+    labelUpdate = setTimeout(() => {
+      label.textContent = isLiked ? 'Unlike' : 'Like';
+    }, 500);
   }
-}
+
+  iconButton.addEventListener('click', toggleIsLiked);
+  likeButton.addEventListener('click', toggleIsLiked);
+});
