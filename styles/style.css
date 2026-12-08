@@ -110,7 +110,7 @@
 .card__actions {
   display: flex;
   justify-content: flex-end;
-  gap: 6px;
+  gap: 4px;
 }
 
 .button,
@@ -159,7 +159,8 @@
 
 .card__like-button {
   inline-size: 130px;
-  min-block-size: 38px;
+  block-size: 38px;
+  padding: 9px 17px;
 }
 
 .card__icon-button {
@@ -181,7 +182,9 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 15px 19px;
+  inline-size: min(335px, 100%);
+  min-block-size: 55px;
+  padding: 13px 15px;
 }
 
 .button__icon {
@@ -190,9 +193,9 @@
 }
 
 .save-dialog {
-  inline-size: min(357px, calc(100% - 34px));
+  inline-size: min(353px, calc(100% - 34px));
   border: 2px solid var(--accent);
-  padding: 30px;
+  padding: 28px;
   color: var(--accent);
   background: var(--surface);
   font: 14px / 1.5 var(--accent-font);
@@ -218,12 +221,22 @@
 
 .save-dialog__button {
   inline-size: 100%;
-  padding: 10px;
+  block-size: 38px;
+  padding: 9px 17px;
   text-transform: inherit;
 }
 
 @media (width <= 375px) {
   .card__label { inset-inline-end: 11px; }
-  .save-button { flex-direction: column; }
+  .save-button {
+    flex-direction: column;
+    inline-size: fit-content;
+    padding: 15px 19px;
+  }
+
+  .save-dialog {
+    inline-size: min(341px, calc(100% - 34px));
+    padding-inline: clamp(24px, calc(100vw - 337px), 38px);
+  }
   .save-button .button__icon { inline-size: 28px; block-size: 28px; }
 }
